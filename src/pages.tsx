@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useHistory } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -12,10 +12,15 @@ import {
   CheckCircle2,
   CircleAlert,
   CreditCard,
+  Download,
   Headphones,
   LifeBuoy,
   MapPin,
+  MonitorSmartphone,
+  Plus,
+  Share2,
   ShieldCheck,
+  Smartphone,
   Truck,
   Wrench,
   RotateCcw
@@ -60,6 +65,124 @@ function Animated({ children, delay = 0 }: { children: ReactNode; delay?: number
     >
       {children}
     </motion.div>
+  );
+}
+
+type InstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+};
+
+function PWAInstallSection() {
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
+  const [showIOSHelp, setShowIOSHelp] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const isStandalone = () =>
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+    setIsInstalled(isStandalone());
+    setIsIOS(/iphone|ipad|ipod/i.test(navigator.userAgent.toLowerCase()));
+
+    const handleBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const handleInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+      setShowIOSHelp(false);
+      setMessage("Ekasi has been added to your device.");
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
+  }, []);
+
+  async function installApp() {
+    setMessage("");
+    if (isInstalled) {
+      setMessage("Ekasi is already installed on this device.");
+      return;
+    }
+    if (installPrompt) {
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        setInstallPrompt(null);
+        if (choice.outcome === "accepted") {
+          setIsInstalled(true);
+          setMessage("Ekasi is being added to your device.");
+        } else {
+          setMessage("No problem. You can install Ekasi whenever you're ready.");
+        }
+      } catch {
+        setMessage("Open your browser menu and choose Install app to add Ekasi to your device.");
+      }
+      return;
+    }
+    if (isIOS) {
+      setShowIOSHelp((open) => !open);
+      return;
+    }
+    setMessage("Open your browser menu and choose Install Ekasi App or Add to Home Screen.");
+  }
+
+  return (
+    <section className="pwa-install-section" id="install-app">
+      <div className="pwa-install-copy">
+        <p className="brand-eyebrow"><span /> THE EKASI APP</p>
+        <h2>Your vehicle support.<br /><em>One tap away.</em></h2>
+        <p>Bring Ekasi to your home screen. Install the app experience on your phone, tablet or computer for quick access whenever you need it.</p>
+        <div className="pwa-benefit-row">
+          <div><Smartphone size={17} /><span>Made for mobile</span></div>
+          <div><MonitorSmartphone size={17} /><span>Phone & desktop</span></div>
+          <div><Download size={17} /><span>Install from browser</span></div>
+        </div>
+        <button type="button" className="pwa-install-button" onClick={installApp} aria-expanded={showIOSHelp}>
+          {isInstalled ? "Ekasi is installed" : isIOS ? "Add Ekasi to iPhone" : "Install the Ekasi app"}
+          {isInstalled ? <CheckCircle2 size={17} /> : <Download size={17} />}
+        </button>
+        <p className="pwa-install-caption">No app-store search needed. Add Ekasi directly from your browser.</p>
+        {message && <p className="pwa-install-message" role="status">{message}</p>}
+        {showIOSHelp && (
+          <div className="pwa-ios-help" role="status">
+            <button type="button" className="pwa-help-close" onClick={() => setShowIOSHelp(false)} aria-label="Close installation instructions">×</button>
+            <b>Install on iPhone or iPad</b>
+            <span><Share2 size={15} /> 1. Tap the Share button in Safari.</span>
+            <span><Plus size={15} /> 2. Choose “Add to Home Screen”.</span>
+            <span><CheckCircle2 size={15} /> 3. Tap “Add” to finish.</span>
+            <small>Use Safari for this installation step.</small>
+          </div>
+        )}
+      </div>
+      <div className="pwa-install-art" aria-hidden="true">
+        <div className="pwa-install-orbit pwa-install-orbit-one" />
+        <div className="pwa-install-orbit pwa-install-orbit-two" />
+        <div className="pwa-phone-frame">
+          <div className="pwa-phone-top"><span>9:41</span><span>● ● ●</span></div>
+          <div className="pwa-phone-screen">
+            <img src="https://res.cloudinary.com/dlguuk8lt/image/upload/f_auto,q_auto,w_720,c_fill/v1797407883/Banner_Hero_cjps5y.jpg" alt="" />
+            <div className="pwa-phone-overlay">
+              <span>EKASI MEMBER APP</span>
+              <b>Your vehicle.<br />Our priority.</b>
+              <small>Vehicle support, close at hand.</small>
+              <span className="pwa-phone-action">OPEN EKASI <ArrowUpRight size={12} /></span>
+            </div>
+          </div>
+          <div className="pwa-phone-home-indicator" />
+        </div>
+        <div className="pwa-float-tag"><span><CheckCircle2 size={14} /></span> Ready when you are</div>
+      </div>
+    </section>
   );
 }
 
@@ -123,6 +246,8 @@ export function WelcomePage() {
           <small className="membership-price-note">Price and final membership inclusions to be confirmed before launch.</small>
         </div>
       </section>
+
+      <PWAInstallSection />
 
       <section className="brand-about-section" id="about">
         <div className="brand-about-image" role="img" aria-label="Premium automotive workshop environment" />
@@ -323,7 +448,7 @@ export function RequestPage() {
   }
 
   return (
-    <MemberFrame title="Request assistance" eyebrow="ROADSIDE SUPPORT">
+    <MemberFrame title="Request assistance" eyebrow="ROADSIDE SUPPORT" active="request">
       <Animated>
         <section className="request-intro-card">
           <div className="request-intro-top">
@@ -397,7 +522,7 @@ export function RequestPage() {
 
 export function MembershipPage() {
   return (
-    <MemberFrame title="Your membership" eyebrow="EKASI MEMBER PASS">
+    <MemberFrame title="Your membership" eyebrow="EKASI MEMBER PASS" active="membership">
       <Animated>
         <section className="membership-hero-card ekasi-member-pass">
           <div className="membership-card-pattern" />
@@ -452,7 +577,7 @@ export function ProfilePage() {
   }
 
   return (
-    <MemberFrame title="Your profile" eyebrow="ACCOUNT & VEHICLE">
+    <MemberFrame title="Your profile" eyebrow="ACCOUNT & VEHICLE" active="profile">
       <Animated>
         <div className="profile-identity panel-card">
           <div className="profile-avatar">{firstName.slice(0, 1).toUpperCase()}</div>
@@ -492,7 +617,7 @@ export function ProfilePage() {
 export function AdminPage() {
   const { requests, updateRequest } = useAuth();
   return (
-    <MemberFrame title="Service inbox" eyebrow="STAFF OPERATIONS · PREVIEW">
+    <MemberFrame title="Service inbox" eyebrow="STAFF OPERATIONS · PREVIEW" active="profile">
       <div className="admin-summary"><span><LifeBuoy size={19} /></span><div><b>{requests.length} sample requests</b><small>Explore the proposed operations workflow.</small></div></div>
       <AlertMessage tone="info">Staff inbox preview only. Status changes remain in this browser session and no customers or contractors are contacted.</AlertMessage>
       <div className="admin-request-list">
