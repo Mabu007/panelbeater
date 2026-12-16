@@ -29,6 +29,15 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
+            urlPattern: /^https:\/\/res\.cloudinary\.com\/dlguuk8lt\/image\/upload\/.*/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "ekasi-cloudinary-images",
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 24, maxAgeSeconds: 60 * 60 * 24 * 45 }
+            }
+          },
+          {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
             handler: "CacheFirst",
             options: {
