@@ -69,7 +69,7 @@ type DemoContextValue = {
 };
 
 const demoUser: DemoUser = {
-  uid: "panelbeater-client-preview",
+  uid: "ekasi-panelbeaters-client-preview",
   email: "alex.morgan@example.com",
   displayName: "Alex Morgan"
 };
