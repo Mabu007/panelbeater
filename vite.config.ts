@@ -56,9 +56,6 @@ export default defineConfig({
           if (!id.includes("/node_modules/")) return;
           if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react-vendor";
           if (/\/node_modules\/(react-router|react-router-dom|history)\//.test(id)) return "router-vendor";
-          if (id.includes("/node_modules/@ionic/core/")) return "ionic-core";
-          if (id.includes("/node_modules/@ionic/react/")) return "ionic-react";
-          if (id.includes("/node_modules/ionicons/")) return "ionicons-vendor";
           if (/\/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return "motion-vendor";
           if (id.includes("/node_modules/lucide-react/")) return "icons-vendor";
         }
