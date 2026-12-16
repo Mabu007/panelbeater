@@ -14,7 +14,7 @@ const tabs = [
 const EKASI_LOGO = "https://res.cloudinary.com/dlguuk8lt/image/upload/v1797405022/logo-transparent_wdbwzf.png";
 
 export function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <Link to="/" className={`brand-lockup ekasi-brand ${inverse ? "brand-inverse" : ""}`} aria-label="Ekasi Panel Beaters Services home"><img src={EKASI_LOGO} alt="Ekasi Panel Beaters Services" /></Link>;
+  return <Link to="/" className={`brand-lockup ekasi-brand ${inverse ? "brand-inverse" : ""}`} aria-label="Ekasi Panelbeaters home"><img src={EKASI_LOGO} alt="Ekasi Panelbeaters" /></Link>;
 }
 
 export function MemberFrame({
@@ -39,7 +39,7 @@ export function MemberFrame({
             <Brand />
             <Link to="/profile" className="avatar-button" aria-label="Open profile">{initials}</Link>
           </header>
-          <div className="client-preview-strip"><span className="pulse-dot" /> CLIENT PREVIEW <span className="preview-strip-divider">·</span> SAMPLE DATA <Link to="/">Public site</Link></div>
+          <div className="client-preview-strip"><span className="pulse-dot" /> EKASI PANELBEATERS <span className="preview-strip-divider">·</span> CLIENT PREVIEW <Link to="/">Public site</Link></div>
           <div className="page-heading">
             <div>
               <p className="eyebrow">{eyebrow}</p>
@@ -90,12 +90,12 @@ export function PublicFrame({ children, compact = false }: { children: ReactNode
             <a href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
             <a href="/#membership" onClick={() => setMobileMenuOpen(false)}>Membership</a>
             <a href="/#install-app" onClick={() => setMobileMenuOpen(false)}>Download app</a>
-            <a href="/#about" onClick={() => setMobileMenuOpen(false)}>About Ekasi</a>
+            <a href="/#about" onClick={() => setMobileMenuOpen(false)}>About Ekasi Panelbeaters</a>
             <a href="/#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
             <Link to="/join" onClick={() => setMobileMenuOpen(false)}>Become a member <ArrowRight size={15} /></Link>
           </nav>}
           {children}
-          <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panel Beaters Services</span><a href="tel:+27612587564">061 258 7564</a></footer>
+          <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panelbeaters</span><a href="tel:+27612587564">061 258 7564</a></footer>
         </div>
       </IonContent>
     </IonPage>
