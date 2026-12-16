@@ -1492,3 +1492,168 @@ img { max-width:100%; }
   .brand-hero-image { animation:none; }
   .pwa-install-button { transition:none; }
 }
+
+
+/* Ekasi Panelbeaters member workspace — full desktop canvas, controlled mobile width */
+ion-content.app-content {
+  --background: #08090D !important;
+  background: #08090D !important;
+}
+ion-content.app-content::part(background) {
+  background: #08090D;
+}
+.member-shell {
+  width: 100%;
+  max-width: 1520px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding-left: clamp(18px, 3.2vw, 54px);
+  padding-right: clamp(18px, 3.2vw, 54px);
+}
+.member-topbar {
+  min-height: 76px;
+  height: 76px;
+}
+.page-heading {
+  padding-top: 24px;
+  padding-bottom: 20px;
+}
+.member-shell[data-active="home"] .page-body {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(18px, 2.4vw, 34px);
+}
+.member-shell[data-active="home"] .dashboard-welcome {
+  min-height: 230px;
+  padding: clamp(24px, 3vw, 40px);
+  align-items: center;
+  background-position: center 58%;
+}
+.member-shell[data-active="home"] .dashboard-welcome > div:first-child {
+  max-width: 780px;
+  width: 100%;
+}
+.member-shell[data-active="home"] .dashboard-welcome h2 {
+  font-size: clamp(34px, 3vw, 48px);
+}
+.member-shell[data-active="home"] .welcome-art,
+.member-shell[data-active="home"] .welcome-orbit {
+  display: none !important;
+}
+.member-shell[data-active="home"] .quick-action-grid {
+  grid-template-columns: 1fr;
+}
+.member-shell[data-active="home"] .quick-action {
+  min-height: 78px;
+}
+.app-footer {
+  width: 100%;
+}
+.bottom-nav {
+  width: 100%;
+  max-width: 1520px;
+  min-height: 72px;
+  margin: 0 auto;
+}
+.route-loading {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: #08090D;
+  color: #AFB6C2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.route-loading-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(225,29,46,.55);
+  border-radius: 12px;
+  color: #F06B76;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+@media (min-width: 1500px) {
+  .member-shell { max-width: 1640px; }
+  .bottom-nav { max-width: 1640px; }
+}
+@media (max-width: 900px) {
+  .member-shell {
+    max-width: 100%;
+    padding-left: clamp(16px, 3vw, 26px);
+    padding-right: clamp(16px, 3vw, 26px);
+  }
+  .member-shell[data-active="home"] .page-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .member-shell[data-active="home"] .page-body > * {
+    width: 100%;
+    min-width: 0;
+  }
+  .member-shell[data-active="home"] .dashboard-welcome {
+    min-height: 205px;
+    padding: 22px;
+  }
+  .member-shell[data-active="home"] .dashboard-welcome h2 {
+    font-size: clamp(30px, 7vw, 38px);
+  }
+  .bottom-nav { max-width: none; }
+}
+@media (max-width: 520px) {
+  .member-shell {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .member-topbar {
+    min-height: 65px;
+    height: 65px;
+  }
+  .member-topbar .ekasi-brand {
+    width: 126px;
+    height: 50px;
+  }
+  .client-preview-strip {
+    max-width: 100%;
+    font-size: 6.5px;
+    white-space: normal;
+  }
+  .page-heading {
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .page-heading h1 { font-size: 25px; }
+  .member-shell[data-active="home"] .page-body { gap: 16px; }
+  .member-shell[data-active="home"] .dashboard-welcome {
+    min-height: 176px;
+    padding: 20px 18px;
+    border-radius: 15px;
+    background-position: 61% center;
+  }
+  .member-shell[data-active="home"] .dashboard-welcome h2 {
+    font-size: clamp(29px, 8vw, 35px);
+    line-height: 1.07;
+  }
+  .member-shell[data-active="home"] .dashboard-welcome .welcome-overline {
+    font-size: 7px;
+    margin-bottom: 10px;
+  }
+  .member-shell[data-active="home"] .quick-action {
+    min-height: 68px;
+    padding: 12px;
+  }
+  .bottom-nav {
+    min-height: calc(66px + env(safe-area-inset-bottom));
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .nav-item { min-height: 50px; font-size: 8px; }
+}
