@@ -6,12 +6,14 @@ A premium Ionic React Progressive Web App for a monthly vehicle-support membersh
 
 - Ionic React + Vite + TypeScript
 - PWA service worker and web app manifest
-- Firebase Authentication + Cloud Firestore
+- Firebase Authentication + Cloud Firestore + Firebase Admin SDK (server-only)
 - PayFast recurring card subscriptions
 - Vercel Node.js serverless functions for checkout and ITN verification
 - Framer Motion for interface transitions
 
 ## Local development
+
+Use Node.js 20.19+ (or a compatible newer supported Node.js release).
 
 1. Install Node.js 20+.
 2. Copy `.env.example` to `.env.local` and configure Firebase client settings.
@@ -46,7 +48,7 @@ PayFast recurring subscriptions currently support card payments. The browser nev
 
 ## Required environment variables
 
-See `.env.example`. Set the same public monthly price in `VITE_MEMBERSHIP_PRICE_ZAR` and the authoritative server-side `MEMBERSHIP_PRICE_ZAR`. The example value is illustrative only — replace it with the company's approved price before launch.
+See `.env.example`. Set the same public monthly price in `VITE_MEMBERSHIP_PRICE_ZAR` and the authoritative server-side `MEMBERSHIP_PRICE_ZAR`. Set `VITE_MEMBERSHIP_TERMS_VERSION` and `MEMBERSHIP_TERMS_VERSION` to the same approved agreement version only after replacing the launch placeholder in the Terms page with the company-reviewed agreement. The example price is illustrative only — replace it with the company's approved price before launch. Checkout is deliberately blocked until the approved terms version is configured.
 
 ## Important launch configuration
 
