@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { IonContent, IonFooter, IonPage } from "@ionic/react";
 import { NavLink, Link } from "react-router-dom";
-import { CarFront, CircleHelp, CreditCard, Home, UserRound } from "lucide-react";
+import { CarFront, CreditCard, Home, LifeBuoy, UserRound } from "lucide-react";
 import { useAuth } from "./auth";
 
 const tabs = [
   { to: "/app", label: "Home", icon: Home, exact: true },
-  { to: "/request", label: "Request", icon: CircleHelp },
+  { to: "/request", label: "Request", icon: LifeBuoy },
   { to: "/membership", label: "Membership", icon: CreditCard },
   { to: "/profile", label: "Profile", icon: UserRound }
 ];
@@ -42,7 +42,7 @@ export function MemberFrame({
             <Brand />
             <Link to="/profile" className="avatar-button" aria-label="Open profile">{initials}</Link>
           </header>
-          <div className="client-preview-strip"><span className="pulse-dot" /> CLIENT PREVIEW <span className="preview-strip-divider">·</span> SAMPLE DATA ONLY <Link to="/">Public site</Link></div>
+          <div className="client-preview-strip"><span className="pulse-dot" /> CLIENT PREVIEW <span className="preview-strip-divider">·</span> SAMPLE DATA <Link to="/">Public site</Link></div>
           <div className="page-heading">
             <div>
               <p className="eyebrow">{eyebrow}</p>
@@ -65,7 +65,7 @@ export function MemberFrame({
                 activeClassName="nav-active"
                 className="nav-item"
               >
-                <Icon size={19} strokeWidth={2.1} />
+                <Icon size={18} strokeWidth={1.75} />
                 <span>{tab.label}</span>
               </NavLink>
             );

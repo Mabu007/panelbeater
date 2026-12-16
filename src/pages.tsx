@@ -287,32 +287,32 @@ export function DashboardPage() {
       <Animated>
         <section className="dashboard-welcome">
           <div>
-            <p className="welcome-overline">YOUR MEMBER SPACE · SAMPLE PROFILE</p>
+            <p className="welcome-overline">YOUR MEMBER SPACE</p>
             <h2>Welcome back,<br /><span>{profile.firstName}.</span></h2>
-            <p>Keep your vehicle moving. Explore how support requests and your membership will work.</p>
+            <p>Your vehicle, membership details and assistance requests in one place.</p>
           </div>
-          <div className="welcome-art"><div className="welcome-orbit" /><CarFront size={82} strokeWidth={1.15} /></div>
+          <div className="welcome-art"><div className="welcome-orbit" /><CarFront size={84} strokeWidth={1.1} /></div>
         </section>
       </Animated>
       <Animated delay={0.08}>
         <section className="membership-status-card membership-live demo-membership-card">
           <div className="status-card-head">
-            <span className="status-kicker"><span className="pending-dot" /> MEMBERSHIP PREVIEW</span>
+            <span className="status-kicker"><span className="pending-dot" /> MEMBERSHIP OVERVIEW</span>
             <StatusPill status="demo" />
           </div>
-          <h3>Your vehicle support<br />starts with membership.</h3>
-          <p>This is a sample member account. Actual membership activation and billing will be connected after approval.</p>
-          <div className="status-card-meta"><span>Illustrative monthly price</span><strong>{formatMoney(monthlyPrice)}</strong></div>
-          <Link to="/membership" className="card-link">View membership details <ArrowUpRight size={16} /></Link>
+          <h3>Your plan at a glance.</h3>
+          <p>Review your draft membership details and monthly amount.</p>
+          <div className="status-card-meta"><span>Monthly amount</span><strong>{formatMoney(monthlyPrice)}</strong></div>
+          <Link to="/membership" className="card-link">View membership <ArrowUpRight size={16} /></Link>
         </section>
       </Animated>
 
       <section className="content-section">
         <div className="section-heading-row"><div><p className="eyebrow">QUICK ACCESS</p><h2>What do you need?</h2></div></div>
         <div className="quick-action-grid">
-          <Link to="/request" className="quick-action quick-action-main"><span className="quick-action-icon"><Truck size={22} /></span><span><b>Request assistance</b><small>Try the service request flow</small></span><ChevronRightIcon /></Link>
-          <Link to="/membership" className="quick-action"><span className="quick-action-icon"><CreditCard size={21} /></span><span><b>Membership</b><small>Plan and billing preview</small></span><ChevronRightIcon /></Link>
-          <Link to="/profile" className="quick-action"><span className="quick-action-icon"><CarFront size={21} /></span><span><b>My vehicle</b><small>Sample member profile</small></span><ChevronRightIcon /></Link>
+          <Link to="/request" className="quick-action quick-action-main"><span className="quick-action-icon"><Truck size={22} /></span><span><b>Request assistance</b><small>Roadside, recovery and more</small></span><ChevronRightIcon /></Link>
+          <Link to="/membership" className="quick-action"><span className="quick-action-icon"><CreditCard size={21} /></span><span><b>Membership</b><small>Plan and monthly amount</small></span><ChevronRightIcon /></Link>
+          <Link to="/profile" className="quick-action"><span className="quick-action-icon"><CarFront size={21} /></span><span><b>My vehicle</b><small>Vehicle and contact details</small></span><ChevronRightIcon /></Link>
         </div>
       </section>
 
@@ -329,10 +329,10 @@ export function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="empty-activity"><span><CalendarDays size={20} /></span><div><b>No demo requests yet</b><p>Try submitting a request to see how activity appears.</p></div></div>
+          <div className="empty-activity"><span><CalendarDays size={20} /></span><div><b>No requests yet</b><p>Your submitted requests will appear here.</p></div></div>
         )}
       </section>
-      <div className="preview-disclaimer"><CircleAlert size={15} /> Sample data only. No real assistance request is sent to the company.</div>
+      <div className="preview-disclaimer"><CircleAlert size={14} /> Preview data only · Requests are not sent to a dispatcher.</div>
     </MemberFrame>
   );
 }
@@ -359,7 +359,7 @@ export function RequestPage() {
   const [success, setSuccess] = useState("");
 
   function useMyLocation() {
-    setLocation("Current location (sample Johannesburg location)");
+    setLocation("Johannesburg, Gauteng (demo location)");
   }
 
   function submit(event: FormEvent) {
@@ -367,7 +367,7 @@ export function RequestPage() {
     setError("");
     setSuccess("");
     if (!location.trim()) {
-      setError("Please enter a location for the sample request.");
+      setError("Add your vehicle's location to continue.");
       return;
     }
     addRequest({
@@ -377,40 +377,78 @@ export function RequestPage() {
       notes: notes.trim(),
       vehicle: profile.vehicle
     });
-    setSuccess("Demo request added to the sample activity feed. No real dispatcher or service provider has been notified.");
+    setSuccess("Saved in this preview. No assistance has been dispatched.");
     setNotes("");
   }
 
   return (
-    <MemberFrame title="Request assistance" eyebrow="WE'RE HERE TO HELP">
+    <MemberFrame title="Request assistance" eyebrow="ROADSIDE SUPPORT">
       <Animated>
-        <div className="request-intro-card">
-          <div className="request-intro-icon"><LifeBuoy size={24} /></div>
-          <div><h2>What happened?</h2><p>Try the request form exactly as a member would use it.</p></div>
-        </div>
+        <section className="request-intro-card">
+          <div className="request-intro-top">
+            <span className="request-context">ASSISTANCE REQUEST</span>
+            <span className="preview-mini-pill">PREVIEW</span>
+          </div>
+          <div className="request-intro-main">
+            <div className="request-intro-icon"><LifeBuoy size={23} strokeWidth={1.7} /></div>
+            <div>
+              <h2>Need help on the road?</h2>
+              <p>Tell us where you are and what support you need.</p>
+            </div>
+          </div>
+          <a className="request-start-link" href="#request-form">Start request <ArrowDownRight size={15} /></a>
+        </section>
       </Animated>
-      <AlertMessage tone="info">Interactive preview only — this request stays in this demo session and is not sent to the company.</AlertMessage>
-      <form className="member-form panel-card" onSubmit={submit}>
+
+      <div className="request-preview-note"><CircleAlert size={14} /> Preview only · Your request stays in this demo session.</div>
+
+      <form id="request-form" className="member-form request-form" onSubmit={submit}>
         {error && <AlertMessage>{error}</AlertMessage>}
         {success && <AlertMessage tone="success">{success}</AlertMessage>}
-        <SelectField label="Type of assistance" value={serviceType} onChange={setServiceType} options={serviceOptions} />
-        <div className="vehicle-summary">
-          <span className="vehicle-summary-icon"><CarFront size={20} /></span>
-          <div><small>REGISTERED VEHICLE · SAMPLE</small><b>{profile.vehicle.make} {profile.vehicle.model}</b><span>{profile.vehicle.registration}</span></div>
-          <Link to="/profile" aria-label="Edit vehicle"><ArrowUpRight size={17} /></Link>
-        </div>
-        <Field label="Contact number" value={phone} onChange={setPhone} type="tel" placeholder="Best number to reach you" required />
-        <label className="field-wrap">
-          <span className="field-label">Where is your vehicle?</span>
-          <textarea className="text-field textarea-field" rows={2} value={location} onChange={(event) => setLocation(event.target.value)} placeholder="Street, suburb, landmark or area" required />
-          <button type="button" className="location-link" onClick={useMyLocation}><MapPin size={15} /> Use sample location</button>
-        </label>
-        <label className="field-wrap">
-          <span className="field-label">Tell us what happened</span>
-          <textarea className="text-field textarea-field" rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Describe the issue, vehicle condition and anything the team should know." />
-        </label>
-        <div className="request-footnote"><CircleAlert size={16} /> In the live app, the company will confirm availability, dispatch details and any applicable costs. This demo does not dispatch help.</div>
-        <PrimaryButton type="submit">Add demo request <ArrowUpRight size={17} /></PrimaryButton>
+
+        <section className="request-section">
+          <div className="request-section-heading">
+            <span className="request-section-number">01</span>
+            <div><b>Assistance needed</b><small>Choose the service that best fits.</small></div>
+          </div>
+          <SelectField label="Type of assistance" value={serviceType} onChange={setServiceType} options={serviceOptions} />
+        </section>
+
+        <section className="request-section">
+          <div className="request-section-heading">
+            <span className="request-section-number">02</span>
+            <div><b>Vehicle and contact</b><small>We have filled in your saved details.</small></div>
+          </div>
+          <div className="vehicle-summary">
+            <span className="vehicle-summary-icon"><CarFront size={20} strokeWidth={1.7} /></span>
+            <div>
+              <small>SELECTED VEHICLE</small>
+              <b>{profile.vehicle.make} {profile.vehicle.model}</b>
+              <span>{profile.vehicle.registration}</span>
+            </div>
+            <Link to="/profile" className="vehicle-edit-link">Change <ArrowRight size={14} /></Link>
+          </div>
+          <Field label="Contact number" value={phone} onChange={setPhone} type="tel" placeholder="Best number to reach you" required />
+        </section>
+
+        <section className="request-section request-section-last">
+          <div className="request-section-heading">
+            <span className="request-section-number">03</span>
+            <div><b>Location and details</b><small>Help us understand where the vehicle is.</small></div>
+          </div>
+          <label className="field-wrap">
+            <span className="field-label">Vehicle location <span className="required-label">Required</span></span>
+            <textarea className="text-field textarea-field" rows={2} value={location} onChange={(event) => setLocation(event.target.value)} placeholder="Street, suburb, landmark or area" required />
+            <button type="button" className="location-link" onClick={useMyLocation}><MapPin size={14} /> Use demo location</button>
+          </label>
+          <label className="field-wrap">
+            <span className="field-label">Additional details <span className="optional-label">Optional</span></span>
+            <textarea className="text-field textarea-field" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Describe the issue or anything the team should know." />
+          </label>
+        </section>
+
+        <div className="request-footnote"><ShieldCheck size={15} /> In the live service, the team would confirm availability and next steps.</div>
+        <PrimaryButton type="submit">Save demo request <ArrowUpRight size={17} /></PrimaryButton>
       </form>
     </MemberFrame>
   );
