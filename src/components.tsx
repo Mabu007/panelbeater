@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { IonContent, IonFooter, IonPage } from "@ionic/react";
 import { NavLink, Link } from "react-router-dom";
-import { CarFront, CreditCard, Home, LifeBuoy, UserRound } from "lucide-react";
+import { ArrowRight, CarFront, CreditCard, Home, LifeBuoy, UserRound } from "lucide-react";
 import { useAuth } from "./auth";
 
 const tabs = [
@@ -11,13 +11,10 @@ const tabs = [
   { to: "/profile", label: "Profile", icon: UserRound }
 ];
 
+const EKASI_LOGO = "https://res.cloudinary.com/dlguuk8lt/image/upload/v1797405022/logo-transparent_wdbwzf.png";
+
 export function Brand({ inverse = false }: { inverse?: boolean }) {
-  return (
-    <Link to="/" className={`brand-lockup ${inverse ? "brand-inverse" : ""}`}>
-      <span className="brand-mark"><CarFront size={19} strokeWidth={2.5} /></span>
-      <span className="brand-word">panelbeater<span>+</span></span>
-    </Link>
-  );
+  return <Link to="/" className={`brand-lockup ekasi-brand ${inverse ? "brand-inverse" : ""}`} aria-label="Ekasi Panel Beaters Services home"><img src={EKASI_LOGO} alt="Ekasi Panel Beaters Services" /></Link>;
 }
 
 export function MemberFrame({
@@ -80,16 +77,14 @@ export function PublicFrame({ children, compact = false }: { children: ReactNode
   return (
     <IonPage>
       <IonContent fullscreen className="public-content">
-        <div className={`public-shell ${compact ? "public-compact" : ""}`}>
-          <header className="public-topbar">
+        <div className={`public-shell ekasi-public-shell ${compact ? "public-compact" : ""}`}>
+          <header className="public-topbar ekasi-public-topbar">
             <Brand inverse />
-            <div className="public-topbar-actions"><span className="preview-build-badge">CLIENT PREVIEW</span><Link to="/login" className="topbar-login">Member login <span>↗</span></Link></div>
+            {!compact && <nav className="public-main-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/#services">Services</a><a href="/#membership">Membership</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>}
+            <div className="public-topbar-actions"><a className="topbar-call" href="tel:+27612587564">061 258 7564</a><Link to="/login" className="topbar-login">Sign in <span>↗</span></Link>{!compact && <Link to="/join" className="topbar-join">Join now <ArrowRight size={14} /></Link>}</div>
           </header>
           {children}
-          <footer className="public-footer">
-            <span>© {new Date().getFullYear()} Panelbeater</span>
-            <span>Vehicle support, made simpler.</span>
-          </footer>
+          <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panel Beaters Services</span><a href="tel:+27612587564">061 258 7564</a></footer>
         </div>
       </IonContent>
     </IonPage>
