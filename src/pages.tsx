@@ -96,7 +96,7 @@ function PWAInstallSection() {
       setIsInstalled(true);
       setInstallPrompt(null);
       setShowIOSHelp(false);
-      setMessage("Ekasi has been added to your device.");
+      setMessage("Ekasi Panelbeaters has been added to your device.");
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstall);
@@ -110,7 +110,7 @@ function PWAInstallSection() {
   async function installApp() {
     setMessage("");
     if (isInstalled) {
-      setMessage("Ekasi is already installed on this device.");
+      setMessage("Ekasi Panelbeaters is already installed on this device.");
       return;
     }
     if (installPrompt) {
@@ -120,7 +120,7 @@ function PWAInstallSection() {
         setInstallPrompt(null);
         if (choice.outcome === "accepted") {
           setIsInstalled(true);
-          setMessage("Ekasi is being added to your device.");
+          setMessage("Ekasi Panelbeaters is being added to your device.");
         } else {
           setMessage("No problem. You can install Ekasi whenever you're ready.");
         }
@@ -133,25 +133,25 @@ function PWAInstallSection() {
       setShowIOSHelp((open) => !open);
       return;
     }
-    setMessage("Open your browser menu and choose Install Ekasi App or Add to Home Screen.");
+    setMessage("Open your browser menu and choose Install Ekasi Panelbeaters or Add to Home Screen.");
   }
 
   return (
     <section className="pwa-install-section" id="install-app">
       <div className="pwa-install-copy">
-        <p className="brand-eyebrow"><span /> THE EKASI APP</p>
+        <p className="brand-eyebrow"><span /> THE EKASI PANELBEATERS APP</p>
         <h2>Your vehicle support.<br /><em>One tap away.</em></h2>
-        <p>Bring Ekasi to your home screen. Install the app experience on your phone, tablet or computer for quick access whenever you need it.</p>
+        <p>Bring Ekasi Panelbeaters to your home screen. Install the app experience on your phone, tablet or computer for quick access whenever you need it.</p>
         <div className="pwa-benefit-row">
           <div><Smartphone size={17} /><span>Made for mobile</span></div>
           <div><MonitorSmartphone size={17} /><span>Phone & desktop</span></div>
           <div><Download size={17} /><span>Install from browser</span></div>
         </div>
         <button type="button" className="pwa-install-button" onClick={installApp} aria-expanded={showIOSHelp}>
-          {isInstalled ? "Ekasi is installed" : isIOS ? "Add Ekasi to iPhone" : "Install the Ekasi app"}
+          {isInstalled ? "Ekasi is installed" : isIOS ? "Add Ekasi Panelbeaters to iPhone" : "Install Ekasi Panelbeaters"}
           {isInstalled ? <CheckCircle2 size={17} /> : <Download size={17} />}
         </button>
-        <p className="pwa-install-caption">No app-store search needed. Add Ekasi directly from your browser.</p>
+        <p className="pwa-install-caption">No app-store search needed. Add Ekasi Panelbeaters directly from your browser.</p>
         {message && <p className="pwa-install-message" role="status">{message}</p>}
         {showIOSHelp && (
           <div className="pwa-ios-help" role="status">
@@ -172,10 +172,10 @@ function PWAInstallSection() {
           <div className="pwa-phone-screen">
             <img src="https://res.cloudinary.com/dlguuk8lt/image/upload/f_auto,q_auto,w_720,c_fill/v1797407883/Banner_Hero_cjps5y.jpg" alt="" />
             <div className="pwa-phone-overlay">
-              <span>EKASI MEMBER APP</span>
+              <span>EKASI PANELBEATERS APP</span>
               <b>Your vehicle.<br />Our priority.</b>
               <small>Vehicle support, close at hand.</small>
-              <span className="pwa-phone-action">OPEN EKASI <ArrowUpRight size={12} /></span>
+              <span className="pwa-phone-action">OPEN PANELBEATERS <ArrowUpRight size={12} /></span>
             </div>
           </div>
           <div className="pwa-phone-home-indicator" />
@@ -211,13 +211,13 @@ export function WelcomePage() {
             <a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer"><span className="contact-symbol"><MapPin size={15} /></span><span><small>VISIT US</small><b>162 Industrial Road, Midway</b><small>Next to Protea Gardens Mall</small></span></a>
           </div>
         </div>
-        <div className="brand-hero-caption"><span>EKASI PANEL BEATERS SERVICES</span><span>YOUR VEHICLE. OUR PRIORITY.</span></div>
+        <div className="brand-hero-caption"><span>EKASI PANELBEATERS</span><span>YOUR VEHICLE. OUR PRIORITY.</span></div>
       </section>
 
       <section className="brand-service-overview" id="services">
         <div className="brand-section-heading">
-          <div><p className="brand-eyebrow"><span /> THE EKASI EXPERIENCE</p><h2>Complete vehicle care.<br /><em>One place to start.</em></h2></div>
-          <p>Explore vehicle-support services from Ekasi Panel Beaters Services. Final membership inclusions and availability are confirmed in the approved plan.</p>
+          <div><p className="brand-eyebrow"><span /> THE EKASI PANELBEATERS EXPERIENCE</p><h2>Complete vehicle care.<br /><em>One place to start.</em></h2></div>
+          <p>Explore vehicle-support services from Ekasi Panelbeaters. Final membership inclusions and availability are confirmed in the approved plan.</p>
         </div>
         <div className="brand-service-grid">
           <article className="brand-service-card"><div className="brand-service-photo photo-towing" role="img" aria-label="Towing and vehicle recovery" /><div className="brand-service-card-copy"><span>01 / RECOVERY</span><h3>Towing & recovery</h3><p>Get help arranging vehicle recovery when your journey is interrupted.</p><Link to="/request">Request support <ArrowUpRight size={14} /></Link></div></article>
@@ -232,7 +232,7 @@ export function WelcomePage() {
         <div className="membership-art-panel">
           <div className="membership-art-glow" />
           <div className="membership-art-copy"><p className="brand-eyebrow"><span /> MEMBERSHIP, REIMAGINED</p><h2>More than a service.<br /><em>A support system.</em></h2><p>Keep your vehicle information and service requests close, with a member experience designed around convenience.</p><Link to="/join" className="brand-cta">Explore membership <ArrowUpRight size={17} /></Link></div>
-          <span className="membership-art-mark">EKASI / MEMBER EXPERIENCE</span>
+          <span className="membership-art-mark">EKASI PANELBEATERS / MEMBER EXPERIENCE</span>
         </div>
         <div className="membership-benefit-panel">
           <div><p className="brand-eyebrow"><span /> MEMBER BENEFITS</p><h3>Designed around<br />the road ahead.</h3></div>
@@ -251,12 +251,12 @@ export function WelcomePage() {
 
       <section className="brand-about-section" id="about">
         <div className="brand-about-image" role="img" aria-label="Premium automotive workshop environment" />
-        <div className="brand-about-copy"><p className="brand-eyebrow"><span /> LOCAL KNOW-HOW. VEHICLE-FOCUSED CARE.</p><h2>Professional care.<br /><em>Personal service.</em></h2><p>Ekasi Panel Beaters Services brings vehicle support and customer service together in one connected experience. Speak to the team to understand the right service and the terms that apply.</p><div className="brand-about-address"><MapPin size={17} /><span><b>162 Industrial Road, Midway</b><small>Next to Protea Gardens Mall, Gauteng</small></span></div><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-text-link">Get directions <ArrowUpRight size={15} /></a></div>
+        <div className="brand-about-copy"><p className="brand-eyebrow"><span /> LOCAL KNOW-HOW. VEHICLE-FOCUSED CARE.</p><h2>Professional care.<br /><em>Personal service.</em></h2><p>Ekasi Panelbeaters brings vehicle support and customer service together in one connected experience. Speak to the team to understand the right service and the terms that apply.</p><div className="brand-about-address"><MapPin size={17} /><span><b>162 Industrial Road, Midway</b><small>Next to Protea Gardens Mall, Gauteng</small></span></div><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-text-link">Get directions <ArrowUpRight size={15} /></a></div>
       </section>
 
       <section className="brand-contact-section" id="contact">
-        <div><p className="brand-eyebrow"><span /> SPEAK TO EKASI</p><h2>Let's get you<br /><em>back on the road.</em></h2><p>Contact the team for service enquiries, membership details and availability.</p></div>
-        <div className="brand-contact-actions"><a href="tel:+27612587564" className="brand-cta"><Headphones size={17} /> 061 258 7564</a><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-ghost-cta"><MapPin size={16} /> Visit Ekasi <ArrowUpRight size={15} /></a></div>
+        <div><p className="brand-eyebrow"><span /> SPEAK TO EKASI PANELBEATERS</p><h2>Let's get you<br /><em>back on the road.</em></h2><p>Contact the team for service enquiries, membership details and availability.</p></div>
+        <div className="brand-contact-actions"><a href="tel:+27612587564" className="brand-cta"><Headphones size={17} /> 061 258 7564</a><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-ghost-cta"><MapPin size={16} /> Visit Ekasi Panelbeaters <ArrowUpRight size={15} /></a></div>
       </section>
       <div className="brand-legal-note">Membership price, service inclusions, waiting periods, exclusions, call-out limits and customer contributions are subject to the company's final approved membership agreement. This interactive preview does not process payments or dispatch assistance.</div>
     </PublicFrame>
@@ -287,9 +287,9 @@ export function JoinPage() {
     <PublicFrame compact>
       <div className="auth-layout join-layout ekasi-auth-layout">
         <div className="auth-intro ekasi-auth-intro">
-          <p className="brand-eyebrow"><span /> EKASI MEMBERSHIP</p>
+          <p className="brand-eyebrow"><span /> EKASI PANELBEATERS MEMBERSHIP</p>
           <h1>Make every<br /><em>journey count.</em></h1>
-          <p>Set up your member profile, add your vehicle and explore how the Ekasi membership experience is designed to work.</p>
+          <p>Set up your member profile, add your vehicle and explore how the Ekasi Panelbeaters membership experience is designed to work.</p>
           <div className="auth-feature-list"><div><CheckCircle2 size={17} /> A personal member dashboard</div><div><CheckCircle2 size={17} /> Your vehicle details in one place</div><div><CheckCircle2 size={17} /> A simple way to request support</div></div>
           <div className="auth-hero-image" />
           <div className="auth-contact-line"><Headphones size={15} /> Questions? <a href="tel:+27612587564">061 258 7564</a></div>
@@ -347,15 +347,13 @@ export function LoginPage() {
 export function DashboardPage() {
   const { profile, requests } = useAuth();
   return (
-    <MemberFrame title="Your dashboard" eyebrow="EKASI MEMBER SPACE">
+    <MemberFrame title="Your dashboard" eyebrow="EKASI PANELBEATERS">
       <Animated>
         <section className="dashboard-welcome">
           <div>
-            <p className="welcome-overline">YOUR EKASI MEMBER SPACE</p>
+            <p className="welcome-overline">EKASI PANELBEATERS</p>
             <h2>Welcome back,<br /><span>{profile.firstName}.</span></h2>
-            <p>Your vehicle, membership details and service requests in one place.</p>
           </div>
-          <div className="welcome-art"><div className="welcome-orbit" /><CarFront size={84} strokeWidth={1.1} /></div>
         </section>
       </Animated>
       <Animated delay={0.08}>
@@ -547,7 +545,7 @@ export function MembershipPage() {
         <div className="terms-note"><ShieldCheck size={17} /> The company will confirm final inclusions, waiting periods, exclusions, call-out limits and customer contributions before subscriptions are enabled.</div>
       </section>
       <section className="content-section">
-        <div className="support-card"><div><p className="eyebrow">SPEAK TO EKASI</p><h3>Need more information?</h3><p>Contact the team for membership details and service availability.</p></div><div className="support-actions"><a href="tel:+27612587564"><Headphones size={16} /> 061 258 7564</a></div></div>
+        <div className="support-card"><div><p className="eyebrow">SPEAK TO EKASI PANELBEATERS</p><h3>Need more information?</h3><p>Contact the team for membership details and service availability.</p></div><div className="support-actions"><a href="tel:+27612587564"><Headphones size={16} /> 061 258 7564</a></div></div>
       </section>
     </MemberFrame>
   );
