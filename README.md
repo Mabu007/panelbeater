@@ -15,7 +15,7 @@ A premium Ionic React Progressive Web App for a monthly vehicle-support membersh
 
 Use Node.js 20.19+ (or a compatible newer supported Node.js release).
 
-1. Install Node.js 20+.
+1. Install Node.js 20.19+.
 2. Copy `.env.example` to `.env.local` and configure Firebase client settings.
 3. Install and run:
 
