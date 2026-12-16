@@ -34,7 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const email = String(identity.email || profile.email || "").slice(0, 100);
     const phone = String(profile.phone || "").replace(/[^0-9+]/g, "").slice(0, 16);
 
-    if (!email) return res.status(400).json({ error: "A verified email address is required for subscription checkout." });
+    if (!email) return res.status(400).json({ error: "An email address is required for subscription checkout." });
 
     const membershipRef = adminDb.collection("memberships").doc(identity.uid);
     const currentMembership = await membershipRef.get();
