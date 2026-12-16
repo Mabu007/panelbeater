@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { IonContent, IonFooter, IonPage } from "@ionic/react";
 import { NavLink, Link } from "react-router-dom";
-import { ArrowRight, CarFront, CreditCard, Home, LifeBuoy, Menu, UserRound, X } from "lucide-react";
+import { ArrowRight, CreditCard, Home, LifeBuoy, Menu, UserRound, X } from "lucide-react";
 import { useAuth } from "./auth";
 
 const tabs = [
@@ -14,7 +13,7 @@ const tabs = [
 const EKASI_LOGO = "https://res.cloudinary.com/dlguuk8lt/image/upload/v1797405022/logo-transparent_wdbwzf.png";
 
 export function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <Link to="/" className={`brand-lockup ekasi-brand ${inverse ? "brand-inverse" : ""}`} aria-label="Ekasi Panel Beaters Services home"><img src={EKASI_LOGO} alt="Ekasi Panel Beaters Services" /></Link>;
+  return <Link to="/" className={`brand-lockup ekasi-brand ${inverse ? "brand-inverse" : ""}`} aria-label="Ekasi Panelbeaters home"><img src={EKASI_LOGO} alt="Ekasi Panelbeaters" /></Link>;
 }
 
 export function MemberFrame({
@@ -32,14 +31,14 @@ export function MemberFrame({
   const initials = (user?.displayName || user?.email || "P").slice(0, 1).toUpperCase();
 
   return (
-    <IonPage>
-      <IonContent fullscreen className="app-content">
+    <div className="member-page">
+      <div className="app-content">
         <div className="member-shell" data-active={active}>
           <header className="member-topbar">
             <Brand />
             <Link to="/profile" className="avatar-button" aria-label="Open profile">{initials}</Link>
           </header>
-          <div className="client-preview-strip"><span className="pulse-dot" /> CLIENT PREVIEW <span className="preview-strip-divider">·</span> SAMPLE DATA <Link to="/">Public site</Link></div>
+          <div className="client-preview-strip"><span className="pulse-dot" /> EKASI PANELBEATERS <span className="preview-strip-divider">·</span> CLIENT PREVIEW <Link to="/">Public site</Link></div>
           <div className="page-heading">
             <div>
               <p className="eyebrow">{eyebrow}</p>
@@ -49,8 +48,8 @@ export function MemberFrame({
           <main className="page-body">{children}</main>
           <div className="nav-clearance" />
         </div>
-      </IonContent>
-      <IonFooter className="app-footer">
+      </div>
+      <footer className="app-footer">
         <nav className="bottom-nav" aria-label="Main navigation">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -68,16 +67,16 @@ export function MemberFrame({
             );
           })}
         </nav>
-      </IonFooter>
-    </IonPage>
+      </footer>
+    </div>
   );
 }
 
 export function PublicFrame({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
-    <IonPage>
-      <IonContent fullscreen className="public-content">
+    <div className="public-page">
+      <div className="public-content">
         <div className={`public-shell ekasi-public-shell ${compact ? "public-compact" : ""}`}>
           <header className="public-topbar ekasi-public-topbar">
             <Brand inverse />
@@ -90,15 +89,15 @@ export function PublicFrame({ children, compact = false }: { children: ReactNode
             <a href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
             <a href="/#membership" onClick={() => setMobileMenuOpen(false)}>Membership</a>
             <a href="/#install-app" onClick={() => setMobileMenuOpen(false)}>Download app</a>
-            <a href="/#about" onClick={() => setMobileMenuOpen(false)}>About Ekasi</a>
+            <a href="/#about" onClick={() => setMobileMenuOpen(false)}>About Ekasi Panelbeaters</a>
             <a href="/#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
             <Link to="/join" onClick={() => setMobileMenuOpen(false)}>Become a member <ArrowRight size={15} /></Link>
           </nav>}
           {children}
-          <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panel Beaters Services</span><a href="tel:+27612587564">061 258 7564</a></footer>
+          <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panelbeaters</span><a href="tel:+27612587564">061 258 7564</a></footer>
         </div>
-      </IonContent>
-    </IonPage>
+      </div>
+    </div>
   );
 }
 
@@ -196,11 +195,5 @@ export function StatusPill({ status }: { status: string }) {
 }
 
 export function LoadingScreen() {
-  return (
-    <IonPage>
-      <IonContent className="loading-content">
-        <div className="loading-state"><span className="brand-mark"><CarFront size={20} /></span><span className="button-spinner" /></div>
-      </IonContent>
-    </IonPage>
-  );
+  return <div className="route-loading" role="status"><span className="route-loading-mark">EP</span><span>Loading Ekasi Panelbeaters</span></div>;
 }

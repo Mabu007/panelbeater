@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg"],
       manifest: {
-        name: "Ekasi Panel Beaters Services",
-        short_name: "Ekasi",
+        name: "Ekasi Panelbeaters",
+        short_name: "Ekasi Panelbeaters",
         description: "Your vehicle support membership, in your pocket.",
         theme_color: "#08090D",
         background_color: "#08090D",
@@ -49,5 +49,18 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("/node_modules/")) return;
+          if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react-vendor";
+          if (/\/node_modules\/(react-router|react-router-dom|history)\//.test(id)) return "router-vendor";
+          if (/\/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return "motion-vendor";
+          if (id.includes("/node_modules/lucide-react/")) return "icons-vendor";
+        }
+      }
+    }
+  },
   server: { host: "0.0.0.0", port: 5173 }
 });
