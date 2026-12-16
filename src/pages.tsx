@@ -66,108 +66,76 @@ function Animated({ children, delay = 0 }: { children: ReactNode; delay?: number
 export function WelcomePage() {
   return (
     <PublicFrame>
-      <section className="hero-section">
-        <div className="hero-copy">
-          <div className="hero-kicker"><span className="pulse-dot" /> VEHICLE SUPPORT MEMBERSHIP</div>
-          <h1>Good to go.<br /><span>When life gets in the way.</span></h1>
-          <p className="hero-description">
-            From roadside trouble to accident recovery and bodywork support, get a direct line to the vehicle services you may need.
-          </p>
-          <div className="hero-actions">
-            <Link to="/join" className="primary-button hero-cta">Explore membership <ArrowUpRight size={18} /></Link>
-            <a href="#how-it-works" className="text-link">How it works <ArrowDownRight size={16} /></a>
+      <section className="brand-hero" id="home">
+        <div className="brand-hero-image" role="img" aria-label="Black performance car in a premium automotive studio" />
+        <div className="brand-hero-shade" />
+        <div className="brand-hero-content">
+          <p className="brand-eyebrow"><span /> PREMIUM VEHICLE CARE · MIDWAY, GAUTENG</p>
+          <h1>Your vehicle.<br /><em>Our priority.</em></h1>
+          <p className="brand-hero-description">Panelbeating, towing and roadside support — brought together in one convenient membership experience.</p>
+          <div className="brand-hero-actions">
+            <Link to="/join" className="brand-cta">Become a member <ArrowUpRight size={17} /></Link>
+            <a href="#services" className="brand-ghost-cta">Explore services <ArrowDownRight size={16} /></a>
           </div>
-          <div className="hero-proof">
-            <div className="proof-icon"><ShieldCheck size={18} /></div>
-            <span>Support for the moments you didn't plan for.</span>
+          <div className="brand-hero-services">
+            <div><Truck size={19} /><span>Towing & recovery</span></div>
+            <div><Wrench size={19} /><span>Panelbeating</span></div>
+            <div><LifeBuoy size={19} /><span>Roadside support</span></div>
+            <div><ShieldCheck size={19} /><span>Accident support</span></div>
           </div>
-          <Link to="/app" className="demo-entry-link"><SparkleIcon /> Explore the interactive member app <ArrowRight size={14} /></Link>
-        </div>
-        <div className="hero-visual">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="hero-glow" />
-          <div className="hero-road"><div className="road-line" /><div className="road-line road-line-two" /></div>
-          <div className="hero-car">
-            <div className="car-roof" /><div className="car-body" /><div className="car-window" /><div className="car-light" />
-            <div className="car-wheel wheel-left" /><div className="car-wheel wheel-right" />
+          <div className="brand-hero-contact">
+            <a href="tel:+27612587564"><span className="contact-symbol"><Headphones size={15} /></span><span><small>CALL THE TEAM</small><b>061 258 7564</b></span></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer"><span className="contact-symbol"><MapPin size={15} /></span><span><small>VISIT US</small><b>162 Industrial Road, Midway</b><small>Next to Protea Gardens Mall</small></span></a>
           </div>
-          <div className="floating-chip chip-top"><span className="chip-icon"><Truck size={16} /></span><span><b>Towing support</b><small>When you need a hand</small></span></div>
-          <div className="floating-chip chip-bottom"><span className="chip-icon chip-icon-lime"><Wrench size={16} /></span><span><b>Vehicle care</b><small>One place to get started</small></span></div>
-          <div className="hero-visual-label">YOUR NEXT JOURNEY, BACK ON TRACK.</div>
+        </div>
+        <div className="brand-hero-caption"><span>EKASI PANEL BEATERS SERVICES</span><span>YOUR VEHICLE. OUR PRIORITY.</span></div>
+      </section>
+
+      <section className="brand-service-overview" id="services">
+        <div className="brand-section-heading">
+          <div><p className="brand-eyebrow"><span /> THE EKASI EXPERIENCE</p><h2>Complete vehicle care.<br /><em>One place to start.</em></h2></div>
+          <p>Explore vehicle-support services from Ekasi Panel Beaters Services. Final membership inclusions and availability are confirmed in the approved plan.</p>
+        </div>
+        <div className="brand-service-grid">
+          <article className="brand-service-card"><div className="brand-service-photo photo-towing" role="img" aria-label="Towing and vehicle recovery" /><div className="brand-service-card-copy"><span>01 / RECOVERY</span><h3>Towing & recovery</h3><p>Get help arranging vehicle recovery when your journey is interrupted.</p><Link to="/request">Request support <ArrowUpRight size={14} /></Link></div></article>
+          <article className="brand-service-card"><div className="brand-service-photo photo-panelbeating" role="img" aria-label="Professional vehicle panelbeating" /><div className="brand-service-card-copy"><span>02 / BODYWORK</span><h3>Panelbeating</h3><p>Professional bodywork assessment and repair support for vehicle damage.</p><Link to="/request">Explore support <ArrowUpRight size={14} /></Link></div></article>
+          <article className="brand-service-card"><div className="brand-service-photo photo-spray" role="img" aria-label="Vehicle spray painting and refinishing" /><div className="brand-service-card-copy"><span>03 / REFINISHING</span><h3>Spray painting</h3><p>Paint refinishing support to help restore your vehicle's finish.</p><Link to="/request">Explore support <ArrowUpRight size={14} /></Link></div></article>
+          <article className="brand-service-card"><div className="brand-service-photo photo-roadside" role="img" aria-label="Roadside assistance" /><div className="brand-service-card-copy"><span>04 / ROADSIDE</span><h3>Roadside assistance</h3><p>A clear way to tell the team what happened and where you need help.</p><Link to="/request">Request support <ArrowUpRight size={14} /></Link></div></article>
+          <article className="brand-service-card"><div className="brand-service-photo photo-accident" role="img" aria-label="Accident assistance" /><div className="brand-service-card-copy"><span>05 / ACCIDENT</span><h3>Accident support</h3><p>Start an assistance request and share the details with the team.</p><Link to="/request">Explore support <ArrowUpRight size={14} /></Link></div></article>
         </div>
       </section>
 
-      <section className="trust-strip">
-        <span>MORE THAN A MEMBERSHIP</span>
-        <div><ShieldCheck size={17} /> Roadside help</div>
-        <div><CarFront size={17} /> Vehicle care</div>
-        <div><Headphones size={17} /> Human support</div>
-      </section>
-
-      <section className="public-section" id="how-it-works">
-        <div className="section-intro">
-          <p className="eyebrow">HOW IT WORKS</p>
-          <h2>One membership.<br /><span>More peace of mind.</span></h2>
-          <p>Get set up before you need us. When something happens, your member app is ready to help you take the next step.</p>
+      <section className="brand-membership-section" id="membership">
+        <div className="membership-art-panel">
+          <div className="membership-art-glow" />
+          <div className="membership-art-copy"><p className="brand-eyebrow"><span /> MEMBERSHIP, REIMAGINED</p><h2>More than a service.<br /><em>A support system.</em></h2><p>Keep your vehicle information and service requests close, with a member experience designed around convenience.</p><Link to="/join" className="brand-cta">Explore membership <ArrowUpRight size={17} /></Link></div>
+          <span className="membership-art-mark">EKASI / MEMBER EXPERIENCE</span>
         </div>
-        <div className="steps-grid">
-          {[
-            ["01", "Become a member", "Create your profile and register your vehicle."],
-            ["02", "Keep your membership active", "Your monthly subscription keeps your member access up to date."],
-            ["03", "Request assistance", "Tell the team what happened and share your location."]
-          ].map(([number, title, description], index) => (
-            <Animated delay={index * 0.08} key={number}>
-              <article className="step-card">
-                <span className="step-number">{number}</span><div className="step-line" />
-                <h3>{title}</h3><p>{description}</p>
-              </article>
-            </Animated>
-          ))}
+        <div className="membership-benefit-panel">
+          <div><p className="brand-eyebrow"><span /> MEMBER BENEFITS</p><h3>Designed around<br />the road ahead.</h3></div>
+          <div className="membership-benefit-list">
+            <div><CheckCircle2 size={17} /><span><b>Your vehicle profile</b><small>Keep your registered vehicle details in one place.</small></span></div>
+            <div><CheckCircle2 size={17} /><span><b>Simple service requests</b><small>Share the issue, your location and contact details.</small></span></div>
+            <div><CheckCircle2 size={17} /><span><b>Membership overview</b><small>View your plan information and membership status.</small></span></div>
+            <div><CheckCircle2 size={17} /><span><b>Team follow-up</b><small>Give the team the information needed to review your request.</small></span></div>
+          </div>
+          <div className="membership-price-line"><span>Monthly membership</span><strong>{formatMoney(monthlyPrice)}</strong></div>
+          <small className="membership-price-note">Price and final membership inclusions to be confirmed before launch.</small>
         </div>
       </section>
 
-      <section className="services-section">
-        <div className="section-intro section-intro-light">
-          <p className="eyebrow">MEMBER SERVICES</p>
-          <h2>Help for the<br /><span>road ahead.</span></h2>
-          <p>Choose the kind of support you need. Actual availability and eligibility will be defined in the membership agreement.</p>
-        </div>
-        <div className="service-cards">
-          <article className="service-card service-card-featured">
-            <div className="service-card-icon"><Truck size={22} /></div><span className="service-index">01 / ROADSIDE</span>
-            <h3>Towing & recovery</h3><p>Request help when your vehicle cannot continue its journey.</p><ArrowUpRight size={19} className="service-arrow" />
-          </article>
-          <article className="service-card">
-            <div className="service-card-icon"><Wrench size={22} /></div><span className="service-index">02 / REPAIRS</span>
-            <h3>Panelbeating</h3><p>Get connected to bodywork assessment and repair support.</p><ArrowUpRight size={19} className="service-arrow" />
-          </article>
-          <article className="service-card">
-            <div className="service-card-icon"><LifeBuoy size={22} /></div><span className="service-index">03 / ASSISTANCE</span>
-            <h3>Accident support</h3><p>Start a support request and let the team understand what happened.</p><ArrowUpRight size={19} className="service-arrow" />
-          </article>
-        </div>
+      <section className="brand-about-section" id="about">
+        <div className="brand-about-image" role="img" aria-label="Premium automotive workshop environment" />
+        <div className="brand-about-copy"><p className="brand-eyebrow"><span /> LOCAL KNOW-HOW. VEHICLE-FOCUSED CARE.</p><h2>Professional care.<br /><em>Personal service.</em></h2><p>Ekasi Panel Beaters Services brings vehicle support and customer service together in one connected experience. Speak to the team to understand the right service and the terms that apply.</p><div className="brand-about-address"><MapPin size={17} /><span><b>162 Industrial Road, Midway</b><small>Next to Protea Gardens Mall, Gauteng</small></span></div><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-text-link">Get directions <ArrowUpRight size={15} /></a></div>
       </section>
 
-      <section className="membership-callout">
-        <div>
-          <p className="eyebrow">GET READY BEFORE YOU NEED US</p>
-          <h2>Your vehicle deserves<br /><span>a support system.</span></h2>
-          <p>Join, add your vehicle and keep your support close at hand.</p>
-        </div>
-        <div className="membership-callout-action">
-          <div className="price-preview"><span>Monthly membership</span><strong>{formatMoney(monthlyPrice)}<small>{monthlyPrice ? " / month" : ""}</small></strong></div>
-          <Link to="/join" className="primary-button">Become a member <ArrowUpRight size={18} /></Link>
-          <small>Preview only. Subscription checkout will be connected after approval.</small>
-        </div>
+      <section className="brand-contact-section" id="contact">
+        <div><p className="brand-eyebrow"><span /> SPEAK TO EKASI</p><h2>Let's get you<br /><em>back on the road.</em></h2><p>Contact the team for service enquiries, membership details and availability.</p></div>
+        <div className="brand-contact-actions"><a href="tel:+27612587564" className="brand-cta"><Headphones size={17} /> 061 258 7564</a><a href="https://www.google.com/maps/search/?api=1&query=162+Industrial+Road%2C+Midway%2C+South+Africa" target="_blank" rel="noreferrer" className="brand-ghost-cta"><MapPin size={16} /> Visit Ekasi <ArrowUpRight size={15} /></a></div>
       </section>
-      <div className="public-legal-note">Service availability, limits, waiting periods, excesses and exclusions will be defined in the company's approved membership agreement. This preview does not offer actual services or insurance.</div>
+      <div className="brand-legal-note">Membership price, service inclusions, waiting periods, exclusions, call-out limits and customer contributions are subject to the company's final approved membership agreement. This interactive preview does not process payments or dispatch assistance.</div>
     </PublicFrame>
   );
-}
-
-function SparkleIcon() {
-  return <span className="demo-sparkle">✦</span>;
 }
 
 export function JoinPage() {
@@ -186,67 +154,41 @@ export function JoinPage() {
   function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
-    if (!accepted) {
-      setError("Please confirm that you have reviewed the draft membership terms.");
-      return;
-    }
+    if (!accepted) { setError("Please review the draft membership terms to continue."); return; }
     setSuccess(true);
   }
 
   return (
     <PublicFrame compact>
-      <div className="auth-layout join-layout">
-        <div className="auth-intro">
-          <p className="eyebrow">MEMBERSHIP ENROLMENT PREVIEW</p>
-          <h1>Let's get you<br /><span>road-ready.</span></h1>
-          <p>See how a customer would join, add their vehicle and prepare to activate a monthly membership.</p>
-          <div className="join-includes">
-            <div><Check size={17} /> Personal member dashboard</div>
-            <div><Check size={17} /> Simple service requests</div>
-            <div><Check size={17} /> Membership overview</div>
-          </div>
-          <div className="join-price-card">
-            <div><span>Monthly membership</span><strong>{formatMoney(monthlyPrice)}<small>{monthlyPrice ? " / month" : ""}</small></strong></div>
-            <span className="price-note">Price to be confirmed</span>
-          </div>
-          <div className="preview-side-note"><ShieldCheck size={17} /> No account or payment is created in this client preview.</div>
+      <div className="auth-layout join-layout ekasi-auth-layout">
+        <div className="auth-intro ekasi-auth-intro">
+          <p className="brand-eyebrow"><span /> EKASI MEMBERSHIP</p>
+          <h1>Make every<br /><em>journey count.</em></h1>
+          <p>Set up your member profile, add your vehicle and explore how the Ekasi membership experience is designed to work.</p>
+          <div className="auth-feature-list"><div><CheckCircle2 size={17} /> A personal member dashboard</div><div><CheckCircle2 size={17} /> Your vehicle details in one place</div><div><CheckCircle2 size={17} /> A simple way to request support</div></div>
+          <div className="auth-hero-image" />
+          <div className="auth-contact-line"><Headphones size={15} /> Questions? <a href="tel:+27612587564">061 258 7564</a></div>
         </div>
-        <div className="auth-card join-card">
-          <div className="auth-card-top"><span className="eyebrow">01 — YOUR DETAILS</span><span className="secure-label"><ShieldCheck size={14} /> PREVIEW MODE</span></div>
-          <h2>Create your profile</h2>
-          <p className="auth-subtitle">A few details to demonstrate the enrolment experience.</p>
+        <div className="auth-card join-card ekasi-auth-card">
+          <div className="auth-card-top"><span className="eyebrow">01 — MEMBER DETAILS</span><span className="secure-label"><ShieldCheck size={14} /> PREVIEW</span></div>
+          <h2>Create your profile.</h2><p className="auth-subtitle">A few details to prepare your vehicle support profile.</p>
           {success ? (
-            <div className="demo-success-panel">
-              <span><CheckCircle2 size={25} /></span>
-              <h3>Enrolment preview complete.</h3>
-              <p>No account, subscription or payment was created. This is a demonstration of the planned customer journey.</p>
-              <PrimaryButton onClick={() => history.push("/app")}>Explore member dashboard <ArrowRight size={17} /></PrimaryButton>
-              <button className="demo-reset-link" onClick={() => setSuccess(false)}>Back to details</button>
-            </div>
+            <div className="demo-success-panel"><span><CheckCircle2 size={25} /></span><h3>Your preview profile is ready.</h3><p>No real account, subscription or payment has been created. Your details are not saved to a server.</p><PrimaryButton onClick={() => history.push("/app")}>Explore member app <ArrowRight size={17} /></PrimaryButton><button className="demo-reset-link" onClick={() => setSuccess(false)}>Edit details</button></div>
           ) : (
             <form onSubmit={submit} className="form-stack">
               {error && <AlertMessage>{error}</AlertMessage>}
-              <div className="form-grid">
-                <Field label="First name" value={firstName} onChange={setFirstName} placeholder="First name" required />
-                <Field label="Last name" value={lastName} onChange={setLastName} placeholder="Last name" required />
-              </div>
+              <div className="form-grid"><Field label="First name" value={firstName} onChange={setFirstName} placeholder="First name" required /><Field label="Last name" value={lastName} onChange={setLastName} placeholder="Last name" required /></div>
               <Field label="Email address" value={email} onChange={setEmail} placeholder="you@example.com" type="email" required />
               <Field label="Mobile number" value={phone} onChange={setPhone} placeholder="e.g. 082 123 4567" type="tel" required />
               <div className="form-divider"><span>YOUR VEHICLE</span></div>
-              <div className="form-grid">
-                <Field label="Make" value={vehicleMake} onChange={setVehicleMake} placeholder="Toyota" required />
-                <Field label="Model" value={vehicleModel} onChange={setVehicleModel} placeholder="Corolla" required />
-              </div>
+              <div className="form-grid"><Field label="Make" value={vehicleMake} onChange={setVehicleMake} placeholder="Volkswagen" required /><Field label="Model" value={vehicleModel} onChange={setVehicleModel} placeholder="Polo GTI" required /></div>
               <Field label="Registration number" value={registration} onChange={setRegistration} placeholder="e.g. ABC 123 GP" required />
-              <label className="check-row">
-                <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
-                <span>I have reviewed the <Link to="/terms">draft membership agreement</Link> and understand this is only a preview.</span>
-              </label>
-              <PrimaryButton type="submit" disabled={!accepted}>Preview membership journey <ArrowUpRight size={17} /></PrimaryButton>
-              <div className="payment-trust"><ShieldCheck size={15} /> No card details are requested. Checkout is not connected.</div>
+              <label className="check-row"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /><span>I have reviewed the <Link to="/terms">draft membership terms</Link> and understand this is a preview.</span></label>
+              <PrimaryButton type="submit" disabled={!accepted}>Continue to membership preview <ArrowUpRight size={17} /></PrimaryButton>
+              <div className="payment-trust"><ShieldCheck size={15} /> No account or payment is created in this preview.</div>
             </form>
           )}
-          <p className="auth-switch">Already exploring? <Link to="/app">Open the member app</Link></p>
+          <p className="auth-switch">Already a member? <Link to="/login">Sign in</Link></p>
         </div>
       </div>
     </PublicFrame>
@@ -256,24 +198,21 @@ export function JoinPage() {
 export function LoginPage() {
   return (
     <PublicFrame compact>
-      <div className="login-layout">
-        <div className="auth-intro">
-          <p className="eyebrow">MEMBER EXPERIENCE</p>
-          <h1>Your vehicle<br /><span>support starts here.</span></h1>
-          <p>For this client preview, the member area opens with sample data. Real sign-in will be connected after approval.</p>
-          <div className="login-side-art"><div className="login-ring" /><CarFront size={104} strokeWidth={1.2} /></div>
+      <div className="login-layout ekasi-login-layout">
+        <div className="auth-intro ekasi-auth-intro">
+          <p className="brand-eyebrow"><span /> MEMBER ACCESS</p>
+          <h1>Welcome back.<br /><em>Your road starts here.</em></h1>
+          <p>Your Ekasi member space brings your vehicle details, membership information and assistance requests together.</p>
+          <div className="auth-hero-image login-hero-image" />
+          <div className="auth-contact-line"><Headphones size={15} /> Need help? <a href="tel:+27612587564">061 258 7564</a></div>
         </div>
-        <div className="auth-card login-card">
-          <div className="auth-card-top"><span className="eyebrow">CLIENT PREVIEW ACCESS</span><span className="secure-label"><ShieldCheck size={14} /> DEMO</span></div>
-          <h2>Welcome in.</h2>
-          <p className="auth-subtitle">Explore the member experience using sample information.</p>
-          <div className="demo-member-card">
-            <span className="profile-avatar">A</span>
-            <div><b>Alex Morgan</b><small>Sample member · Volkswagen Polo GTI</small></div>
-            <BadgeCheck size={18} />
-          </div>
-          <PrimaryButton onClick={() => window.location.assign("/app")}>Enter demo member area <ArrowRight size={17} /></PrimaryButton>
-          <p className="payment-trust"><ShieldCheck size={15} /> No authentication is performed in this preview.</p>
+        <div className="auth-card login-card ekasi-auth-card">
+          <div className="auth-card-top"><span className="eyebrow">MEMBER PORTAL</span><span className="secure-label"><ShieldCheck size={14} /> DEMO ACCESS</span></div>
+          <h2>Sign in to Ekasi.</h2><p className="auth-subtitle">Explore the member experience using a sample profile.</p>
+          <div className="demo-member-card"><span className="profile-avatar">A</span><div><b>Alex Morgan</b><small>Preview member · Volkswagen Polo GTI</small></div><BadgeCheck size={18} /></div>
+          <PrimaryButton onClick={() => window.location.assign("/app")}>Enter member preview <ArrowRight size={17} /></PrimaryButton>
+          <p className="payment-trust"><ShieldCheck size={15} /> Real sign-in will be enabled after approval and account setup.</p>
+          <p className="auth-switch">New to Ekasi? <Link to="/join">Explore membership</Link></p>
         </div>
       </div>
     </PublicFrame>
@@ -283,13 +222,13 @@ export function LoginPage() {
 export function DashboardPage() {
   const { profile, requests } = useAuth();
   return (
-    <MemberFrame title="Your dashboard" eyebrow="GOOD TO SEE YOU">
+    <MemberFrame title="Your dashboard" eyebrow="EKASI MEMBER SPACE">
       <Animated>
         <section className="dashboard-welcome">
           <div>
-            <p className="welcome-overline">YOUR MEMBER SPACE</p>
+            <p className="welcome-overline">YOUR EKASI MEMBER SPACE</p>
             <h2>Welcome back,<br /><span>{profile.firstName}.</span></h2>
-            <p>Your vehicle, membership details and assistance requests in one place.</p>
+            <p>Your vehicle, membership details and service requests in one place.</p>
           </div>
           <div className="welcome-art"><div className="welcome-orbit" /><CarFront size={84} strokeWidth={1.1} /></div>
         </section>
@@ -308,10 +247,10 @@ export function DashboardPage() {
       </Animated>
 
       <section className="content-section">
-        <div className="section-heading-row"><div><p className="eyebrow">QUICK ACCESS</p><h2>What do you need?</h2></div></div>
+        <div className="section-heading-row"><div><p className="eyebrow">QUICK ACCESS</p><h2>How can we help?</h2></div></div>
         <div className="quick-action-grid">
-          <Link to="/request" className="quick-action quick-action-main"><span className="quick-action-icon"><Truck size={22} /></span><span><b>Request assistance</b><small>Roadside, recovery and more</small></span><ChevronRightIcon /></Link>
-          <Link to="/membership" className="quick-action"><span className="quick-action-icon"><CreditCard size={21} /></span><span><b>Membership</b><small>Plan and monthly amount</small></span><ChevronRightIcon /></Link>
+          <Link to="/request" className="quick-action quick-action-main"><span className="quick-action-icon"><Truck size={22} /></span><span><b>Request assistance</b><small>Towing, roadside and repairs</small></span><ChevronRightIcon /></Link>
+          <Link to="/membership" className="quick-action"><span className="quick-action-icon"><CreditCard size={21} /></span><span><b>Membership</b><small>Plan and membership details</small></span><ChevronRightIcon /></Link>
           <Link to="/profile" className="quick-action"><span className="quick-action-icon"><CarFront size={21} /></span><span><b>My vehicle</b><small>Vehicle and contact details</small></span><ChevronRightIcon /></Link>
         </div>
       </section>
@@ -342,10 +281,12 @@ function ChevronRightIcon() {
 }
 
 const serviceOptions = [
-  { value: "Towing / vehicle recovery", label: "Towing / vehicle recovery" },
-  { value: "Accident assistance", label: "Accident assistance" },
+  { value: "Towing / vehicle recovery", label: "Towing & vehicle recovery" },
+  { value: "Roadside assistance", label: "Roadside assistance" },
   { value: "Panelbeating assessment", label: "Panelbeating assessment" },
-  { value: "Mechanical assistance", label: "Mechanical assistance" },
+  { value: "Spray painting", label: "Spray painting & refinishing" },
+  { value: "Accident assistance", label: "Accident assistance" },
+  { value: "Vehicle care", label: "Vehicle care & maintenance" },
   { value: "Other vehicle support", label: "Other vehicle support" }
 ];
 
@@ -456,43 +397,32 @@ export function RequestPage() {
 
 export function MembershipPage() {
   return (
-    <MemberFrame title="Your membership" eyebrow="MEMBERSHIP OVERVIEW">
+    <MemberFrame title="Your membership" eyebrow="EKASI MEMBER PASS">
       <Animated>
-        <section className="membership-hero-card">
+        <section className="membership-hero-card ekasi-member-pass">
           <div className="membership-card-pattern" />
-          <div className="membership-card-top"><span className="card-brand">PANELBEATER<span>+</span></span><span className="member-card-label">PREVIEW PASS</span></div>
-          <div className="membership-card-center"><span>MEMBERSHIP EXPERIENCE</span><strong>YOUR SUPPORT, CONNECTED.</strong></div>
+          <div className="membership-card-top"><span className="card-brand">EKASI<span> / SERVICES</span></span><span className="member-card-label">MEMBER PREVIEW</span></div>
+          <div className="membership-card-center"><span>VEHICLE SUPPORT MEMBERSHIP</span><strong>YOUR VEHICLE. OUR PRIORITY.</strong></div>
           <div className="membership-card-bottom"><div><small>MONTHLY MEMBERSHIP</small><b>{formatMoney(monthlyPrice)}</b></div><span className="card-chip"><ShieldCheck size={20} /></span></div>
         </section>
       </Animated>
-      <AlertMessage tone="info">This is a visual membership preview. No subscription, card payment or membership activation is taking place.</AlertMessage>
+      <div className="request-preview-note"><CircleAlert size={14} /> Preview only · No subscription or payment is active.</div>
       <section className="content-section membership-detail-section">
-        <div className="section-heading-row"><div><p className="eyebrow">PLAN DETAILS</p><h2>Monthly membership</h2></div><StatusPill status="demo" /></div>
-        <div className="detail-list panel-card">
-          <div><span>Monthly amount</span><strong>{formatMoney(monthlyPrice)}</strong></div>
-          <div><span>Billing frequency</span><strong>Monthly</strong></div>
-          <div><span>Payment method</span><strong>To be configured</strong></div>
-          <div><span>Membership activation</span><strong>After client approval</strong></div>
-        </div>
+        <div className="section-heading-row"><div><p className="eyebrow">MEMBERSHIP OVERVIEW</p><h2>One connected experience.</h2></div><StatusPill status="demo" /></div>
+        <div className="detail-list panel-card"><div><span>Monthly amount</span><strong>{formatMoney(monthlyPrice)}</strong></div><div><span>Billing frequency</span><strong>Monthly</strong></div><div><span>Payment method</span><strong>To be configured</strong></div><div><span>Activation</span><strong>After approval</strong></div></div>
       </section>
       <section className="content-section">
-        <div className="section-heading-row"><div><p className="eyebrow">MEMBER SERVICES</p><h2>Support at a glance</h2></div></div>
+        <div className="section-heading-row"><div><p className="eyebrow">SERVICE CATEGORIES</p><h2>Support at a glance.</h2></div></div>
         <div className="benefit-list">
-          <div><span><Truck size={19} /></span><div><b>Towing & vehicle recovery</b><small>Inclusions and distance limits to be confirmed.</small></div><CheckCircle2 size={18} /></div>
-          <div><span><Wrench size={19} /></span><div><b>Panelbeating support</b><small>Assessment and repair benefits to be confirmed.</small></div><CheckCircle2 size={18} /></div>
-          <div><span><LifeBuoy size={19} /></span><div><b>Accident assistance</b><small>Eligibility and process to be confirmed.</small></div><CheckCircle2 size={18} /></div>
+          <div><span><Truck size={19} /></span><div><b>Towing & vehicle recovery</b><small>Availability, distance and call-out terms to be confirmed.</small></div><ArrowUpRight size={17} /></div>
+          <div><span><Wrench size={19} /></span><div><b>Panelbeating & spray painting</b><small>Assessment, repair and refinishing terms to be confirmed.</small></div><ArrowUpRight size={17} /></div>
+          <div><span><LifeBuoy size={19} /></span><div><b>Roadside & accident support</b><small>Eligibility and assistance process to be confirmed.</small></div><ArrowUpRight size={17} /></div>
+          <div><span><CarFront size={19} /></span><div><b>Vehicle care</b><small>Available services and member benefits to be confirmed.</small></div><ArrowUpRight size={17} /></div>
         </div>
-        <div className="terms-note"><ShieldCheck size={17} /> Actual service inclusions, call-out limits, waiting periods, exclusions and customer contributions will be published in the approved membership agreement.</div>
+        <div className="terms-note"><ShieldCheck size={17} /> The company will confirm final inclusions, waiting periods, exclusions, call-out limits and customer contributions before subscriptions are enabled.</div>
       </section>
       <section className="content-section">
-        <div className="support-card">
-          <div><p className="eyebrow">NEED A HAND?</p><h3>Talk to the team.</h3><p>Support contact details will be connected for the live launch.</p></div>
-          <div className="support-actions">
-            {companyPhone && <a href={`tel:${companyPhone}`}><Headphones size={16} /> Call support</a>}
-            {companyEmail && <a href={`mailto:${companyEmail}`}><ArrowUpRight size={16} /> Email support</a>}
-            {!companyPhone && !companyEmail && <span className="support-placeholder">Company support contact to be added</span>}
-          </div>
-        </div>
+        <div className="support-card"><div><p className="eyebrow">SPEAK TO EKASI</p><h3>Need more information?</h3><p>Contact the team for membership details and service availability.</p></div><div className="support-actions"><a href="tel:+27612587564"><Headphones size={16} /> 061 258 7564</a></div></div>
       </section>
     </MemberFrame>
   );
