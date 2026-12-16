@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { IonContent, IonFooter, IonPage } from "@ionic/react";
 import { NavLink, Link } from "react-router-dom";
-import { ArrowRight, CarFront, CreditCard, Home, LifeBuoy, UserRound } from "lucide-react";
+import { ArrowRight, CarFront, CreditCard, Home, LifeBuoy, Menu, UserRound, X } from "lucide-react";
 import { useAuth } from "./auth";
 
 const tabs = [
@@ -74,6 +74,7 @@ export function MemberFrame({
 }
 
 export function PublicFrame({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
     <IonPage>
       <IonContent fullscreen className="public-content">
@@ -81,8 +82,18 @@ export function PublicFrame({ children, compact = false }: { children: ReactNode
           <header className="public-topbar ekasi-public-topbar">
             <Brand inverse />
             {!compact && <nav className="public-main-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/#services">Services</a><a href="/#membership">Membership</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>}
-            <div className="public-topbar-actions"><a className="topbar-call" href="tel:+27612587564">061 258 7564</a><Link to="/login" className="topbar-login">Sign in <span>↗</span></Link>{!compact && <Link to="/join" className="topbar-join">Join now <ArrowRight size={14} /></Link>}</div>
+            <div className="public-topbar-actions"><a className="topbar-call" href="tel:+27612587564">061 258 7564</a><Link to="/login" className="topbar-login">Sign in <span>↗</span></Link>{!compact && <><a href="/#install-app" className="topbar-download">Get app <ArrowRight size={14} /></a><Link to="/join" className="topbar-join">Join now <ArrowRight size={14} /></Link></>}</div>
+            {!compact && <button type="button" className="mobile-menu-toggle" aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}</button>}
           </header>
+          {!compact && <nav className={`mobile-nav-panel ${mobileMenuOpen ? "is-open" : ""}`} aria-label="Mobile navigation">
+            <a href="/#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
+            <a href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
+            <a href="/#membership" onClick={() => setMobileMenuOpen(false)}>Membership</a>
+            <a href="/#install-app" onClick={() => setMobileMenuOpen(false)}>Download app</a>
+            <a href="/#about" onClick={() => setMobileMenuOpen(false)}>About Ekasi</a>
+            <a href="/#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+            <Link to="/join" onClick={() => setMobileMenuOpen(false)}>Become a member <ArrowRight size={15} /></Link>
+          </nav>}
           {children}
           <footer className="public-footer ekasi-public-footer"><Brand /><span>© {new Date().getFullYear()} Ekasi Panel Beaters Services</span><a href="tel:+27612587564">061 258 7564</a></footer>
         </div>

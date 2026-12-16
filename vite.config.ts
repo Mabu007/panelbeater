@@ -18,13 +18,25 @@ export default defineConfig({
         orientation: "portrait",
         scope: "/",
         start_url: "/app",
+        id: "/",
+        display_override: ["standalone", "minimal-ui"],
         icons: [
-          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
+          { src: "/icon.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: "/icon.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
         ]
       },
       workbox: {
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/res\.cloudinary\.com\/dlguuk8lt\/image\/upload\/.*/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "ekasi-cloudinary-images",
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 24, maxAgeSeconds: 60 * 60 * 24 * 45 }
+            }
+          },
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
             handler: "CacheFirst",
