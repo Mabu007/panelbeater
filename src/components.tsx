@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { ArrowRight, CarFront, CreditCard, Home, LifeBuoy, Menu, UserRound, X } from "lucide-react";
+import { ArrowRight, CreditCard, Home, LifeBuoy, Menu, UserRound, X } from "lucide-react";
 import { useAuth } from "./auth";
 
 const tabs = [
