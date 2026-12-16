@@ -14,7 +14,7 @@ import "@ionic/react/css/display.css";
 import App from "./App";
 import "./styles.css";
 
-setupIonicReact({ mode: "md", animated: true });
+setupIonicReact({ mode: "ios", animated: true });
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
