@@ -23,12 +23,12 @@ export function Brand({ inverse = false }: { inverse?: boolean }) {
 export function MemberFrame({
   title,
   eyebrow,
-  active,
+  active = "home",
   children
 }: {
   title: string;
   eyebrow: string;
-  active: string;
+  active?: string;
   children: ReactNode;
 }) {
   const { user } = useAuth();
@@ -42,6 +42,7 @@ export function MemberFrame({
             <Brand />
             <Link to="/profile" className="avatar-button" aria-label="Open profile">{initials}</Link>
           </header>
+          <div className="client-preview-strip"><span className="pulse-dot" /> CLIENT PREVIEW <span className="preview-strip-divider">·</span> SAMPLE DATA ONLY <Link to="/">Public site</Link></div>
           <div className="page-heading">
             <div>
               <p className="eyebrow">{eyebrow}</p>
@@ -82,7 +83,7 @@ export function PublicFrame({ children, compact = false }: { children: ReactNode
         <div className={`public-shell ${compact ? "public-compact" : ""}`}>
           <header className="public-topbar">
             <Brand inverse />
-            <Link to="/login" className="topbar-login">Member login <span>↗</span></Link>
+            <div className="public-topbar-actions"><span className="preview-build-badge">CLIENT PREVIEW</span><Link to="/login" className="topbar-login">Member login <span>↗</span></Link></div>
           </header>
           {children}
           <footer className="public-footer">
