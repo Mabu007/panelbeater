@@ -122,10 +122,10 @@ function PWAInstallSection() {
           setIsInstalled(true);
           setMessage("Ekasi Panelbeaters is being added to your device.");
         } else {
-          setMessage("No problem. You can install Ekasi whenever you're ready.");
+          setMessage("No problem. You can install Ekasi Panelbeaters whenever you're ready.");
         }
       } catch {
-        setMessage("Open your browser menu and choose Install app to add Ekasi to your device.");
+        setMessage("Open your browser menu and choose Install app to add Ekasi Panelbeaters to your device.");
       }
       return;
     }
@@ -148,7 +148,7 @@ function PWAInstallSection() {
           <div><Download size={17} /><span>Install from browser</span></div>
         </div>
         <button type="button" className="pwa-install-button" onClick={installApp} aria-expanded={showIOSHelp}>
-          {isInstalled ? "Ekasi is installed" : isIOS ? "Add Ekasi Panelbeaters to iPhone" : "Install Ekasi Panelbeaters"}
+          {isInstalled ? "Ekasi Panelbeaters is installed" : isIOS ? "Add Ekasi Panelbeaters to iPhone" : "Install Ekasi Panelbeaters"}
           {isInstalled ? <CheckCircle2 size={17} /> : <Download size={17} />}
         </button>
         <p className="pwa-install-caption">No app-store search needed. Add Ekasi Panelbeaters directly from your browser.</p>
@@ -327,17 +327,17 @@ export function LoginPage() {
         <div className="auth-intro ekasi-auth-intro">
           <p className="brand-eyebrow"><span /> MEMBER ACCESS</p>
           <h1>Welcome back.<br /><em>Your road starts here.</em></h1>
-          <p>Your Ekasi member space brings your vehicle details, membership information and assistance requests together.</p>
+          <p>Your Ekasi Panelbeaters member space brings your vehicle details, membership information and assistance requests together.</p>
           <div className="auth-hero-image login-hero-image" />
           <div className="auth-contact-line"><Headphones size={15} /> Need help? <a href="tel:+27612587564">061 258 7564</a></div>
         </div>
         <div className="auth-card login-card ekasi-auth-card">
           <div className="auth-card-top"><span className="eyebrow">MEMBER PORTAL</span><span className="secure-label"><ShieldCheck size={14} /> DEMO ACCESS</span></div>
-          <h2>Sign in to Ekasi.</h2><p className="auth-subtitle">Explore the member experience using a sample profile.</p>
+          <h2>Sign in to Ekasi Panelbeaters.</h2><p className="auth-subtitle">Explore the member experience using a sample profile.</p>
           <div className="demo-member-card"><span className="profile-avatar">A</span><div><b>Alex Morgan</b><small>Preview member · Volkswagen Polo GTI</small></div><BadgeCheck size={18} /></div>
           <PrimaryButton onClick={() => window.location.assign("/app")}>Enter member preview <ArrowRight size={17} /></PrimaryButton>
           <p className="payment-trust"><ShieldCheck size={15} /> Real sign-in will be enabled after approval and account setup.</p>
-          <p className="auth-switch">New to Ekasi? <Link to="/join">Explore membership</Link></p>
+          <p className="auth-switch">New to Ekasi Panelbeaters? <Link to="/join">Explore membership</Link></p>
         </div>
       </div>
     </PublicFrame>
@@ -520,11 +520,11 @@ export function RequestPage() {
 
 export function MembershipPage() {
   return (
-    <MemberFrame title="Your membership" eyebrow="EKASI MEMBER PASS" active="membership">
+    <MemberFrame title="Your membership" eyebrow="EKASI PANELBEATERS MEMBER PASS" active="membership">
       <Animated>
         <section className="membership-hero-card ekasi-member-pass">
           <div className="membership-card-pattern" />
-          <div className="membership-card-top"><span className="card-brand">EKASI<span> / SERVICES</span></span><span className="member-card-label">MEMBER PREVIEW</span></div>
+          <div className="membership-card-top"><span className="card-brand">EKASI PANELBEATERS<span> / MEMBER SERVICES</span></span><span className="member-card-label">MEMBER PREVIEW</span></div>
           <div className="membership-card-center"><span>VEHICLE SUPPORT MEMBERSHIP</span><strong>YOUR VEHICLE. OUR PRIORITY.</strong></div>
           <div className="membership-card-bottom"><div><small>MONTHLY MEMBERSHIP</small><b>{formatMoney(monthlyPrice)}</b></div><span className="card-chip"><ShieldCheck size={20} /></span></div>
         </section>
