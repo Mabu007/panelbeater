@@ -1,6 +1,5 @@
-import { IonApp } from "@ionic/react";
 import { lazy, Suspense, type ComponentType } from "react";
-import { IonReactRouter } from "@ionic/react-router";
+import { BrowserRouter } from "react-router-dom";
 import { Redirect, Route, Switch } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth";
 
@@ -45,7 +44,7 @@ function PrivateRoute({
 
 function AppRoutes() {
   return (
-    <IonReactRouter>
+    <BrowserRouter>
       <Suspense fallback={<RouteLoading />}>
         <Switch>
           <Route path="/" exact component={WelcomePage} />
@@ -60,16 +59,14 @@ function AppRoutes() {
           <Redirect to="/" />
         </Switch>
       </Suspense>
-    </IonReactRouter>
+    </BrowserRouter>
   );
 }
 
 export default function App() {
   return (
-    <IonApp>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </IonApp>
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }
