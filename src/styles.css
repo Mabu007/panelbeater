@@ -29,11 +29,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
 h1, h2, h3, h4, strong, .brand-word { font-family: "Manrope", sans-serif; letter-spacing: -0.045em; }
-ion-app, ion-page { background: var(--paper); }
-ion-content.public-content { --background: #F4F5F8; }
-ion-content.app-content { --background: #F4F5F8; }
-ion-footer.app-footer { --background: rgba(255,255,255,.96); background: rgba(255,255,255,.96); border-top: 1px solid rgba(22,35,36,.07); }
-ion-footer.app-footer::before { display: none; }
 
 .brand-lockup { display: inline-flex; align-items: center; gap: 10px; font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: -0.065em; font-size: 19px; }
 .brand-mark { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 11px; background: var(--lime); color: var(--ink); }
@@ -1495,13 +1490,6 @@ img { max-width:100%; }
 
 
 /* Ekasi Panelbeaters member workspace — full desktop canvas, controlled mobile width */
-ion-content.app-content {
-  --background: #08090D !important;
-  background: #08090D !important;
-}
-ion-content.app-content::part(background) {
-  background: #08090D;
-}
 .member-shell {
   width: 100%;
   max-width: 1520px;
