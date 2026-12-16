@@ -1,15 +1,15 @@
-# Ekasi Panel Beaters Services — PWA Client Preview
+# Ekasi Panelbeaters — PWA Client Preview
 
-Premium automotive membership website and installable Progressive Web App for Ekasi Panel Beaters Services.
+Premium automotive membership website and installable Progressive Web App for Ekasi Panelbeaters.
 
 ## Business identity
+- Name: Ekasi Panelbeaters
 - Address: 162 Industrial Road, Midway (next to Protea Gardens Mall), Gauteng, South Africa
 - Phone: 061 258 7564
 - Logo: Cloudinary asset supplied by the client
 - Visual direction: premium automotive editorial design, graphite/black surfaces, red accents and cinematic vehicle photography
 
 ## Connected Cloudinary artwork
-The website uses the client's images directly from Cloudinary with automatic format and quality optimisation:
 - Hero: Banner_Hero
 - Panelbeating: panelbeating
 - Spray painting: paintspray
@@ -17,20 +17,21 @@ The website uses the client's images directly from Cloudinary with automatic for
 - Roadside/accident support: roadside_assist
 - About section: architecture
 
-Responsive rules request smaller hero variants on mobile. Cloudinary's `f_auto,q_auto` transformations serve appropriate formats and compression.
-
 ## PWA installation
 - Vite PWA builds and registers a service worker.
-- Web app manifest includes Ekasi name, colours, standalone display and 192/512 SVG icon declarations.
+- Web app manifest name: Ekasi Panelbeaters.
 - The public landing page has an install CTA.
-- Browsers supporting `beforeinstallprompt` receive the native install prompt (Chromium-based Android and desktop browsers).
-- iPhone/iPad Safari receives the Share → Add to Home Screen steps because Safari does not expose the same install prompt event.
-- The app is served through Vercel HTTPS.
+- Chromium browsers use the native install prompt when available.
+- iPhone/iPad Safari receives Share → Add to Home Screen instructions.
+- Cloudinary images are cached for repeat use in the installed PWA.
 
-The PWA can be installed from the browser. It is not an APK download and does not use the Apple App Store or Google Play Store.
+## Performance
+- Route pages are lazy-loaded behind React Suspense.
+- React, routing, Ionic core, Ionic React, Ionicons, Framer Motion and Lucide icons are placed in separate vendor chunks.
+- The build is checked for per-chunk size; no artificial warning-limit increase is used.
 
-## Current preview scope
-This is still a client presentation build. It does not create real accounts, authenticate members, charge subscriptions, persist data to a server, dispatch tow trucks or contact staff. Member and staff screens use sample data held in the current browser session.
+## Preview scope
+This is a client presentation build. It does not create real accounts, authenticate members, charge subscriptions, persist data to a server, dispatch tow trucks or contact staff. Member and staff screens use sample data held only in the current browser session.
 
 No real monthly price, service coverage, 24/7 availability, response-time commitment, unlimited towing or insurance benefit is promised. Confirm membership pricing, included services, geographical areas, waiting periods, excess/customer contributions, call-out limits, exclusions and cancellation terms before production launch.
 
