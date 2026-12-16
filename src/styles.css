@@ -1657,3 +1657,57 @@ ion-content.app-content::part(background) {
   }
   .nav-item { min-height: 50px; font-size: 8px; }
 }
+
+
+/* Lightweight page shells (Ionic wrappers removed; native document flow retained) */
+#root, .app-root, .public-page, .member-page {
+  min-height: 100vh;
+  width: 100%;
+}
+.public-page {
+  background: var(--ekasi-bg, #08090D);
+  color: var(--ekasi-text, #F5F6F8);
+}
+.public-content {
+  width: 100%;
+  min-height: 100vh;
+  background: #08090D;
+}
+.member-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: #08090D;
+  color: #F5F6F8;
+}
+.app-content {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  background: #08090D;
+}
+.member-page .app-footer {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  padding: 0 0 env(safe-area-inset-bottom);
+  border-top: 1px solid rgba(255,255,255,.11);
+  background: rgba(9,10,14,.97);
+  backdrop-filter: blur(22px);
+}
+.member-shell .nav-clearance { height: 100px; }
+.member-page .bottom-nav {
+  display: grid;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+@media (min-width:1500px) {
+  .member-page .bottom-nav { max-width:1640px; }
+}
+@media (max-width:520px) {
+  .member-shell .nav-clearance { height: 94px; }
+}
