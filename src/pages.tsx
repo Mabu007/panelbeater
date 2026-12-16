@@ -29,7 +29,7 @@ import {
   AlertMessage,
   StatusPill
 } from "./components";
-import { membershipPrice, companyPhone, companyEmail } from "./firebase";
+import { membershipPrice } from "./firebase";
 import { useAuth, type DemoProfile } from "./auth";
 
 const monthlyPrice = membershipPrice ? Number(membershipPrice) : null;
