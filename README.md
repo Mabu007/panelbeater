@@ -27,8 +27,9 @@ Premium automotive membership website and installable Progressive Web App for Ek
 
 ## Performance
 - Route pages are lazy-loaded behind React Suspense.
-- React, routing, Ionic core, Ionic React, Ionicons, Framer Motion and Lucide icons are placed in separate vendor chunks.
-- The build is checked for per-chunk size; no artificial warning-limit increase is used.
+- React, router, Framer Motion and Lucide are separated into vendor chunks.
+- The app uses standard React/browser wrappers rather than shipping the unused Ionic component runtime.
+- Vite's default chunk-size warning remains enabled; the bundle is not hidden by raising the warning threshold.
 
 ## Preview scope
 This is a client presentation build. It does not create real accounts, authenticate members, charge subscriptions, persist data to a server, dispatch tow trucks or contact staff. Member and staff screens use sample data held only in the current browser session.
