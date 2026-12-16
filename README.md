@@ -1,56 +1,44 @@
-# Panelbeater — Vehicle Support Membership
+# Panelbeater — Client Preview
 
-A premium Ionic React Progressive Web App for a monthly vehicle-support membership. Members can register, subscribe, manage their vehicles, request eligible services and track assistance requests.
+A premium, mobile-first Ionic React Progressive Web App concept for a vehicle-support membership covering towing and recovery, accident assistance, panelbeating support and related services.
 
-## Stack
+## What's in this preview
 
-- Ionic React + Vite + TypeScript
-- PWA service worker and web app manifest
-- Firebase Authentication + Cloud Firestore
-- PayFast recurring card subscriptions
-- Vercel Node.js serverless functions for checkout and ITN verification
-- Framer Motion for interface transitions
+- Premium public landing page and membership explanation.
+- Customer enrolment journey demonstration.
+- Member dashboard with sample membership and activity data.
+- Interactive service request form (session-only demo data).
+- Membership overview and vehicle profile.
+- Staff service inbox with sample request status updates.
+- Responsive Ionic React navigation and installable PWA shell.
+- Motion-led UI, accessibility-friendly reduced-motion styling and a custom app icon.
+
+## Preview mode — important
+
+This is a client presentation build. It does **not** create accounts, authenticate users, process payments, save data to a server, send service requests, dispatch tow trucks or contact staff. The member and staff workspaces use illustrative sample data held only in the current browser session.
+
+No real service coverage, monthly price or membership terms are being promised by this preview. The company must approve the service benefits, pricing, waiting periods, exclusions, call-out limits, excess/customer contributions, geographical coverage and cancellation terms before launch.
+
+## Planned production integrations (not connected yet)
+
+After the client approves the concept and commercial terms, the next implementation stage can connect:
+
+1. Firebase Authentication for member accounts.
+2. Firestore for member profiles, registered vehicles, membership records and service requests.
+3. A server-side payment integration for recurring billing and verified payment notifications.
+4. Staff permissions and a production operations workflow.
+5. Notifications, service-provider dispatch and request tracking.
+
+These integrations are deliberately not present or active in this client preview.
 
 ## Local development
 
-1. Install Node.js 20+.
-2. Copy `.env.example` to `.env.local` and configure Firebase client settings.
-3. Install and run:
+Use Node.js 20.19+.
 
 ```bash
 npm install
 npm run dev
 ```
-
-The app shell and public membership pages render without Firebase configuration. Registration, member data and service requests require a configured Firebase project.
-
-## Firebase setup
-
-1. Create a Firebase project and register a Web app.
-2. Enable Email/Password in Authentication.
-3. Create a Cloud Firestore database.
-4. Deploy `firestore.rules` using the Firebase CLI.
-5. Configure the same project credentials as Vercel environment variables. The Admin SDK service account is server-only.
-
-The Firestore rules let members read their own records. Membership status is server-managed and cannot be written by the browser. Service requests require an active membership. Grant staff the Firebase custom claim `admin: true` outside the client.
-
-## PayFast setup
-
-1. Enable recurring billing and set a merchant passphrase in the PayFast dashboard.
-2. Add the PayFast merchant ID, key and passphrase to Vercel environment variables.
-3. Start with `PAYFAST_ENV=sandbox`; use sandbox credentials and test a full subscription cycle.
-4. Set the PayFast ITN URL to `https://YOUR_DOMAIN/api/payfast/itn`.
-5. Confirm that PayFast ITN deliveries pass signature, source-IP, amount and server-validation checks before switching to live credentials.
-
-PayFast recurring subscriptions currently support card payments. The browser never handles card details. The app grants membership only after a verified ITN notification; the return URL is not proof of payment.
-
-## Required environment variables
-
-See `.env.example`. Set the same public monthly price in `VITE_MEMBERSHIP_PRICE_ZAR` and the authoritative server-side `MEMBERSHIP_PRICE_ZAR`. The example value is illustrative only — replace it with the company's approved price before launch.
-
-## Important launch configuration
-
-Before accepting real subscriptions, the company must define and publish its actual service terms: eligible vehicles, service areas, included services, call-out limits, waiting periods, exclusions, excess/customer contributions, response expectations, cancellation/refund handling and complaint channels. Do not describe the membership as insurance or imply unlimited repairs/towing unless the company has confirmed those promises and obtained any required legal/regulatory advice.
 
 ## Build
 
@@ -59,4 +47,4 @@ npm run build
 npm run preview
 ```
 
-Deploy the repository to Vercel as a Vite project. Add the environment variables in the Vercel project settings for Preview and Production separately.
+The app is configured for Vercel as a Vite single-page application and can be installed as a PWA when served over HTTPS.
